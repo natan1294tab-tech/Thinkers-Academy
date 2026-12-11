@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14224A">
+  <meta name="description" content="Principal sign-in for the Thinkers Academy school portal.">
+  <title>Principal Login | Thinkers Academy</title>
+  <link rel="icon" href="images/logo.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="js/supabase-config.js" defer></script>
+  <script src="js/principal-login.js" defer></script>
+</head>
+<body>
+  <div data-site-header></div>
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow eyebrow-light">School leadership</p>
+        <h1>Principal sign-in</h1>
+        <p>Access school announcements and principal tools with your assigned account.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <p class="portal-setup" id="principal-setup" role="status" hidden></p>
+        <div class="portal-card">
+          <p class="eyebrow">Thinkers Academy</p>
+          <h2>Principal login</h2>
+          <p>Use the email address saved on your Supabase principal account. Student and teacher accounts should use the <a class="text-link" href="portal.html">school portal</a>.</p>
+          <form class="portal-form" id="principal-login-form">
+            <label>Email
+              <input name="email" type="email" autocomplete="username" required>
+            </label>
+            <label>Password
+              <input name="password" type="password" autocomplete="current-password" required>
+            </label>
+            <button class="button button-navy" type="submit">Sign in as principal</button>
+          </form>
+          <p class="portal-message" id="principal-login-message" role="status" aria-live="polite"></p>
+          <p class="portal-hint">Principal accounts are set up by the school administrator. If you need access, please contact the school through its official channels.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div data-site-footer></div>
+</body>
+</html>

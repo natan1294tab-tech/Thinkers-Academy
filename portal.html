@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14224A">
+  <meta name="description" content="Sign in to the private Thinkers Academy school portal for announcements and discussions.">
+  <title>School Portal | Thinkers Academy</title>
+  <link rel="icon" href="images/logo.jpg" type="image/jpeg">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/site.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="js/supabase-config.js" defer></script>
+  <script src="js/portal.js" defer></script>
+</head>
+<body>
+  <div data-site-header></div>
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <p class="eyebrow eyebrow-light">Thinkers Academy community</p>
+        <h1>School Portal</h1>
+        <p>Sign in to read school announcements and share questions with the community.</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <p class="portal-setup" id="portal-setup" role="status" hidden></p>
+        <div class="portal-view" id="sign-in-view">
+          <div class="portal-card">
+            <p class="eyebrow">Welcome back</p>
+            <h2>Sign in to your account</h2>
+            <p>Student and teacher accounts are created by the principal. Use your assigned username and password.</p>
+            <form class="portal-form" id="sign-in-form">
+              <label>Username
+                <input name="username" type="text" autocomplete="username" minlength="3" maxlength="32" pattern="[A-Za-z0-9._\x2D]+" required>
+              </label>
+              <label>Password
+                <input name="password" type="password" autocomplete="current-password" required>
+              </label>
+              <button class="button button-navy" type="submit">Sign in</button>
+            </form>
+            <p class="portal-message" id="sign-in-message" role="status" aria-live="polite"></p>
+            <p class="portal-hint">Need an account or a password reset? Please ask the principal.</p>
+            <p class="portal-hint"><a class="text-link" href="principal-login.html">Principal sign-in <span aria-hidden="true">→</span></a></p>
+          </div>
+        </div>
+        <div class="portal-view" id="signed-in-view" hidden>
+          <div class="portal-header">
+            <div>
+              <p class="eyebrow">School community</p>
+              <h2>Announcements & discussion</h2>
+            </div>
+            <div class="portal-actions">
+              <span class="portal-profile">Signed in as <strong id="profile-username"></strong><span class="tag" id="profile-role"></span></span>
+              <button class="button button-outline-light" id="sign-out-button" type="button">Sign out</button>
+            </div>
+          </div>
+          <div class="portal-columns">
+            <div class="portal-column">
+              <section class="portal-card" id="announcement-composer" hidden>
+                <p class="eyebrow">School updates</p>
+                <h2>Publish an announcement</h2>
+                <form class="portal-form" id="announcement-form">
+                  <label>Headline
+                    <input name="title" type="text" maxlength="180" required>
+                  </label>
+                  <label>Announcement
+                    <textarea name="body" maxlength="10000" required></textarea>
+                  </label>
+                  <button class="button button-navy" type="submit">Publish update</button>
+                </form>
+                <p class="portal-message" id="announcement-message" role="status" aria-live="polite"></p>
+              </section>
+              <section aria-labelledby="feed-heading">
+                <div class="section-heading">
+                  <div><p class="eyebrow">From the school</p><h2 id="feed-heading">Latest updates</h2></div>
+                  <button class="button button-outline-light" id="refresh-feed" type="button">Refresh</button>
+                </div>
+                <div id="news-feed" aria-live="polite"></div>
+                <p class="portal-message" id="feed-message" role="status" aria-live="polite"></p>
+              </section>
+            </div>
+            <aside class="portal-column">
+              <section class="portal-card">
+                <p class="eyebrow">Account security</p>
+                <h2>Change your password</h2>
+                <form class="portal-form" id="change-password-form">
+                  <label>New password
+                    <input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+                  </label>
+                  <p class="portal-hint">Choose at least 12 characters and keep your password private.</p>
+                  <button class="button button-navy" type="submit">Update password</button>
+                </form>
+                <p class="portal-message" id="password-message" role="status" aria-live="polite"></p>
+              </section>
+              <section class="portal-card" id="account-manager" hidden>
+                <p class="eyebrow">Principal tools</p>
+                <h2>Create a school account</h2>
+                <p>Create a username and temporary password for a student or teacher, then share the sign-in details with them securely.</p>
+                <form class="portal-form" id="create-account-form">
+                  <label>Account type
+                    <select name="role" required>
+                      <option value="student">Student</option>
+                      <option value="teacher">Teacher</option>
+                    </select>
+                  </label>
+                  <label>Username
+                    <input name="username" type="text" autocomplete="off" minlength="3" maxlength="32" pattern="[A-Za-z0-9._\x2D]+" required>
+                  </label>
+                  <label>Temporary password
+                    <input name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required>
+                  </label>
+                  <p class="portal-hint">Use at least 12 characters. Users can change their password after signing in.</p>
+                  <button class="button button-navy" type="submit">Create account</button>
+                </form>
+                <p class="portal-message" id="account-message" role="status" aria-live="polite"></p>
+              </section>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div data-site-footer></div>
+</body>
+</html>
